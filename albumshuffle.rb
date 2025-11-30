@@ -208,14 +208,9 @@ def link_random_pics(folder,pictures)
   list_pictures.sort_random_date[0..14].each do |pic|
     history[pic.fullpath] = Time.now.to_i
     key  = rand(1000).to_s + '-' + pic.year
-    keyed_name= "0000" + key + '-' + pic.name + '.lnk'
+    keyed_name= "0000" + key + '-' + pic.name
     path = File.join(picfolder,keyed_name)
-    Shortcut.new(path) do |s|
-      s.description       = keyed_name
-      s.path              = pic.fullpath
-      s.show_cmd          = Shortcut::SHOWNORMAL
-      s.working_directory = 'c:/'
-    end    
+    File.symlink(pic.fullpath, path)
     linked_photos << pic
   end
   return linked_photos
